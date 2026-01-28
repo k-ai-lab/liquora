@@ -7,7 +7,11 @@ import logging
 import datetime
 from typing import Optional, List, Dict, Any
 from dotenv import load_dotenv
-from db import get_mongo_client, MONGODB_DATABASE, MONGODB_COLLECTION_EVENT, get_event_collection2
+# 支持直接运行和作为包导入
+try:
+    from .db import get_mongo_client, MONGODB_DATABASE, MONGODB_COLLECTION_EVENT, get_event_collection2
+except ImportError:
+    from db import get_mongo_client, MONGODB_DATABASE, MONGODB_COLLECTION_EVENT, get_event_collection2
 
 # 从.env文件加载环境变量
 load_dotenv(override=True)

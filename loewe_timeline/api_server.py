@@ -11,7 +11,12 @@ from fastapi.responses import JSONResponse
 from typing import Optional, List, Dict, Any
 from datetime import datetime
 from dotenv import load_dotenv
-from query import get_event_timeline, get_today_event_timeline, check_event_status
+# 支持直接运行和作为包导入
+try:
+    from .query import get_event_timeline, get_today_event_timeline, check_event_status
+except ImportError:
+    # 直接运行时使用绝对导入
+    from query import get_event_timeline, get_today_event_timeline, check_event_status
 
 # 加载环境变量
 load_dotenv()
@@ -60,7 +65,10 @@ async def health_check():
     """健康检查"""
     try:
         # 测试数据库连接
-        from db import get_mongo_client
+        try:
+            from .db import get_mongo_client
+        except ImportError:
+            from db import get_mongo_client
         client = get_mongo_client()
         client.admin.command('ping')
         return {

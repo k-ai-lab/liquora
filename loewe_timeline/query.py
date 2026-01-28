@@ -5,7 +5,11 @@ Liquora 查询函数模块
 import logging
 from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional
-from mongodb_event import query_events, query_event_by_date, query_events_from_beta2
+# 支持直接运行和作为包导入
+try:
+    from .mongodb_event import query_events, query_event_by_date, query_events_from_beta2
+except ImportError:
+    from mongodb_event import query_events, query_event_by_date, query_events_from_beta2
 
 # 配置日志
 logging.basicConfig(
